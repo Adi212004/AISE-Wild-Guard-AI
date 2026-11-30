@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10251d">
+    <title>WildGuard AI</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">WILDLIFE AWARENESS · AI PREVIEW</p>
+        <h1>WildGuard <span>AI</span></h1>
+        <p>Identify a few common animal categories from an image or live camera.</p>
+      </header>
+
+      <section class="warning" role="note">
+        <strong>Safety first</strong>
+        <p>AI can misidentify animals. Risk guidance is not a guarantee. Never approach an animal based on this app; keep your distance and contact local wildlife or emergency services if needed.</p>
+      </section>
+
+      <section class="workspace" aria-label="Animal detection">
+        <div class="panel">
+          <h2>Upload an image</h2>
+          <label class="upload" for="image-input">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span><strong>Choose an image</strong><small>JPEG, PNG or WebP · up to 10 MB</small></span>
+          </label>
+          <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp">
+          <div class="preview-wrap" id="preview-wrap" hidden>
+            <img id="preview" alt="Selected image">
+          </div>
+          <button id="analyze-button" class="button primary" disabled>Analyze image</button>
+        </div>
+
+        <div class="panel">
+          <h2>Use a live camera</h2>
+          <p class="muted">Allow camera access to analyze frames on this device. A loud alarm sounds continuously for 10 seconds once per sighting marked potentially dangerous.</p>
+          <div class="video-wrap">
+            <video id="camera" autoplay playsinline muted></video>
+            <div class="camera-placeholder" id="camera-placeholder">Camera is off</div>
+          </div>
+          <div id="danger-alert" class="danger-alert" role="alert" aria-live="assertive" hidden>
+            <strong>Potentially dangerous animal detected</strong>
+            <span id="danger-alert-message"></span>
+            <small>Keep your distance. AI can be wrong; follow local wildlife or emergency guidance.</small>
+          </div>
+          <p id="email-status" class="muted" aria-live="polite">Checking Gmail alert configuration…</p>
+          <div class="button-row">
+            <button id="start-camera" class="button primary">Start camera</button>
+            <button id="stop-camera" class="button secondary" disabled>Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="results panel" aria-live="polite">
+        <div class="results-heading">
+          <h2>What we found</h2>
+          <span id="status" class="status">Ready</span>
+        </div>
+        <div id="results" class="results-body">
+          <p class="muted">Upload an image or start the camera to see detections and general information.</p>
+        </div>
+      </section>
+      <footer>Best-effort coverage includes common mammals, birds, reptiles, amphibians, insects, and arachnids—not every worldwide species. Missed or incorrect detections are possible.</footer>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
